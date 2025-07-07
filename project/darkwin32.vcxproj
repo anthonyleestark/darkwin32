@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project=".\darkmode32plus.Cpp.Default.props" />
+  <Import Project="./darkwin32.Cpp.Default.props" />
 
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -33,20 +33,20 @@
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{40E6196F-E54E-4BFF-8A94-449BB8E2E34F}</ProjectGuid>
-    <RootNamespace>darkmode32plus</RootNamespace>
-    <ProjectName>darkmode32plus</ProjectName>
-    <TargetName>darkmode32plus</TargetName>
+    <RootNamespace>darkwin32</RootNamespace>
+    <ProjectName>darkwin32</ProjectName>
+    <TargetName>darkwin32</TargetName>
   </PropertyGroup>
 
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <Import Project=".\darkmode32plus.Cpp.props" />
+  <Import Project="$(VCTargetsPath)/Microsoft.Cpp.Default.props" />
+  <Import Project="$(VCTargetsPath)/Microsoft.Cpp.props" />
+  <Import Project="./darkwin32.Cpp.props" />
 
   <ImportGroup Label="ExtensionSettings" />
   <ImportGroup Label="Shared" />
   <ImportGroup Label="PropertySheets">
-    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props"
-            Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" 
+    <Import Project="$(UserRootDir)/Microsoft.Cpp.$(Platform).user.props"
+            Condition="exists('$(UserRootDir)/Microsoft.Cpp.$(Platform).user.props')" 
             Label="LocalAppDataPlatform" />
   </ImportGroup>
 
@@ -86,17 +86,28 @@
     <IntDir>$(OutDir)intermediate\</IntDir>
   </PropertyGroup>
 
+  <!-- Include Header files -->
   <ItemGroup>
-    <ClInclude Include="..\include\DarkMode.h" />
-    <ClInclude Include="..\include\DMSubclass.h" />
-    <ClInclude Include="..\include\IatHook.h" />
-    <ClInclude Include="..\include\UAHMenuBar.h" />
-    <ClInclude Include="..\include\Version.h" />
+    <ClInclude Include="../include/DarkMode.h" />
+    <ClInclude Include="../include/DMSubclass.h" />
+    <ClInclude Include="../include/IatHook.h" />
+    <ClInclude Include="../include/ModuleHelper.h" />
+    <ClInclude Include="../include/SysColorHook.h" />
+    <ClInclude Include="../include/UAHMenuBar.h" />
+    <ClInclude Include="../include/Version.h" />
+    <ClInclude Include="../include/WinVerHelper.h" />
   </ItemGroup>
 
+  <!-- Include Source files -->
   <ItemGroup>
-    <ClCompile Include="..\src\DarkMode.cpp" />
-    <ClCompile Include="..\src\DMSubclass.cpp" />
+    <ClCompile Include="../src/DarkMode.cpp" />
+    <ClCompile Include="../src/DMSubclass.cpp" />
+    <ClCompile Include="../src/SysColorHook.cpp" />
+  </ItemGroup>
+  
+  <!-- Include Resource files -->
+  <ItemGroup>
+    <ResourceCompile Include="../res/VersionInfo.rc" />
   </ItemGroup>
 
   <!-- Clean OutDir manually before each build -->
@@ -104,6 +115,6 @@
     <RemoveDir Directories="$(OutDir)" />
   </Target>
 
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Import Project="$(VCTargetsPath)/Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
 </Project>
